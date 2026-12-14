@@ -1,0 +1,24 @@
+{{- $title := .Get "title" -}}
+{{- $icon := .Get "icon" -}}
+{{- $kind := .Get "kind" -}}
+<section class="about-panel{{ with $kind }} about-panel--{{ . }}{{ end }}">
+  <h2 class="about-panel-title">
+    <span class="about-panel-icon" aria-hidden="true">
+      {{- if eq $icon "user" -}}
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4.5 21a7.5 7.5 0 0 1 15 0" /></svg>
+      {{- else if eq $icon "graduation" -}}
+      <svg viewBox="0 0 24 24"><path d="M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /></svg>
+      {{- else if eq $icon "briefcase" -}}
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2" /></svg>
+      {{- else if eq $icon "award" -}}
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" /><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" /></svg>
+      {{- else -}}
+      <svg viewBox="0 0 24 24"><path d="M4 19V9l8-5 8 5v10zM9 19v-5h6v5M8 9h8" /></svg>
+      {{- end -}}
+    </span>
+    {{ $title }}
+  </h2>
+  <div class="about-panel-content">
+    {{ .Inner | markdownify }}
+  </div>
+</section>

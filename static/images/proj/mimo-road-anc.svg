@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0f172a"/>
+  <g stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5">
+    <line x1="120" y1="80" x2="320" y2="110"/><line x1="120" y1="80" x2="320" y2="180"/><line x1="120" y1="80" x2="320" y2="250"/>
+    <line x1="120" y1="150" x2="320" y2="110"/><line x1="120" y1="150" x2="320" y2="180"/><line x1="120" y1="150" x2="320" y2="250"/>
+    <line x1="120" y1="220" x2="320" y2="110"/><line x1="120" y1="220" x2="320" y2="180"/><line x1="120" y1="220" x2="320" y2="250"/>
+    <line x1="320" y1="110" x2="520" y2="120"/><line x1="320" y1="180" x2="520" y2="180"/><line x1="320" y1="250" x2="520" y2="240"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
+    <circle cx="120" cy="80" r="10" fill="#38bdf8"/><circle cx="120" cy="150" r="10" fill="#38bdf8"/><circle cx="120" cy="220" r="10" fill="#38bdf8"/>
+    <text x="120" y="264" fill="#bae6fd" font-size="12">12× Accel Ref</text>
+    <rect x="260" y="88" width="120" height="176" rx="12" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+    <text x="320" y="156" fill="#f8fafc" font-size="16" font-weight="700">6×6 MIMO</text>
+    <text x="320" y="180" fill="#93c5fd" font-size="12">36 Secondary Paths</text>
+    <text x="320" y="202" fill="#6ee7b7" font-size="12">256-tap FIR</text>
+    <circle cx="520" cy="120" r="10" fill="#34d399"/><circle cx="520" cy="180" r="10" fill="#34d399"/><circle cx="520" cy="240" r="10" fill="#f59e0b"/>
+    <text x="520" y="276" fill="#a7f3d0" font-size="12">4 Ctrl + 2 Eval Mic</text>
+    <text x="320" y="322" fill="#94a3b8" font-size="13" letter-spacing="1.5">30–350 Hz A-WEIGHTED · LOO 7.363 dB</text>
+  </g>
+</svg>

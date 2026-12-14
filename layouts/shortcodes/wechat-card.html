@@ -1,0 +1,39 @@
+{{- $wx := hugo.Data.wechat -}}
+{{- if $wx -}}
+<div class="wechat-card not-prose">
+  <div class="wechat-card-body">
+    <div class="wechat-card-badge">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 1.9 1.1 3.7 2.8 4.8L4 18l3.2-1.6c.7.2 1.5.3 2.3.3 4.1 0 7.5-2.8 7.5-6.5S13.6 4 9.5 4z" /><path d="M16.2 10.5c3.2 0 5.8 2.1 5.8 4.8 0 1.5-.8 2.8-2.2 3.7l.6 2.3-2.5-1.2c-.6.2-1.1.2-1.7.2-2.7 0-5-1.5-5.6-3.6" /></svg>
+      <span>微信公众号</span>
+    </div>
+    <h3 class="wechat-card-name">{{ $wx.name }}</h3>
+    {{- with $wx.tagline }}
+    <p class="wechat-card-tagline">{{ . }}</p>
+    {{- end }}
+    <div class="wechat-card-actions">
+      <button type="button" class="wechat-copy-btn" data-wechat-name="{{ $wx.name }}" onclick="navigator.clipboard && navigator.clipboard.writeText(this.dataset.wechatName).then(() => { const s = this.querySelector('span'); const old = s.textContent; s.textContent = '已复制，去微信搜一搜 ✓'; setTimeout(() => s.textContent = old, 2200); })">
+        <span>复制公众号名</span>
+      </button>
+      <span class="wechat-search-tip">微信搜一搜「{{ $wx.name }}」</span>
+    </div>
+    {{- with $wx.featured_articles }}
+    <div class="wechat-articles">
+      <div class="wechat-articles-title">收录推送</div>
+      <ul>
+        {{- range . }}
+        <li>
+          <time>{{ .date }}</time>
+          <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }} ↗</a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </div>
+  {{- with $wx.qr_image }}
+  <div class="wechat-card-qr">
+    <img src="{{ . }}" alt="微信公众号：{{ $wx.name }}" loading="lazy" />
+  </div>
+  {{- end }}
+</div>
+{{- end -}}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0f172a"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="64" y="92" fill="#94a3b8" font-size="12">PRIO HIGH</text>
+    <text x="64" y="156" fill="#94a3b8" font-size="12">PRIO MID</text>
+    <text x="64" y="220" fill="#94a3b8" font-size="12">IDLE HOOK</text>
+
+    <rect x="160" y="72" width="110" height="32" rx="6" fill="#ef4444" fill-opacity="0.85"/>
+    <text x="215" y="93" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Alarm Stage</text>
+
+    <rect x="282" y="136" width="130" height="32" rx="6" fill="#38bdf8" fill-opacity="0.85"/>
+    <text x="347" y="157" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Sample Stage</text>
+
+    <rect x="424" y="136" width="120" height="32" rx="6" fill="#6366f1" fill-opacity="0.85"/>
+    <text x="484" y="157" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Display</text>
+
+    <rect x="160" y="200" width="384" height="32" rx="6" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="1.5"/>
+    <text x="352" y="221" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">Deferred heap_4 Coalescing (IdleHook)</text>
+
+    <text x="320" y="302" text-anchor="middle" fill="#94a3b8" font-size="13" letter-spacing="1.5">ROS + STM32 / FREERTOS KERNEL EXTENSIONS</text>
+  </g>
+</svg>

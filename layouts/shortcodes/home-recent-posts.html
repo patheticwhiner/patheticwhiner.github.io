@@ -1,0 +1,36 @@
+{{- $limit := int (.Get "limit" | default 8) -}}
+{{- $posts := first $limit (where site.RegularPages "Section" "blog") -}}
+<section class="home-section not-prose">
+  <div class="home-section-head">
+    <h2 class="home-section-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+      <span>文章</span>
+    </h2>
+    <a class="home-section-more" href="{{ "blog/" | relURL }}">全部文章 →</a>
+  </div>
+
+  {{- if $posts }}
+  <div class="home-post-list">
+    {{- range $posts }}
+    <a class="home-post-item" href="{{ .RelPermalink }}">
+      <div class="home-post-row">
+        <time class="home-post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span class="home-post-title">{{ .Title }}</span>
+        {{- with .Params.tags }}
+        <span class="home-post-tags">
+          {{- range first 2 . }}
+          <span>{{ . }}</span>
+          {{- end }}
+        </span>
+        {{- end }}
+      </div>
+      {{- with .Summary }}
+      <p class="home-post-summary">{{ . | plainify | truncate 100 }}</p>
+      {{- end }}
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="home-empty">暂无文章，使用 <code>hugo new content/blog/xxx.md</code> 写下第一篇记录。</p>
+  {{- end }}
+</section>

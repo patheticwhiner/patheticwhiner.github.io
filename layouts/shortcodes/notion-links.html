@@ -1,0 +1,26 @@
+{{- $notion := hugo.Data.notion -}}
+{{- with $notion.spaces }}
+<div class="home-notion-list not-prose">
+  {{- range . }}
+  {{- if .url }}
+  <a class="home-notion-card" href="{{ .url }}" target="_blank" rel="noopener">
+    <div class="home-notion-top">
+      <span class="home-notion-title">{{ .title }}</span>
+      {{- with .tag }}<span class="home-notion-tag">{{ . }}</span>{{ end }}
+    </div>
+    <p class="home-notion-desc">{{ .description }}</p>
+    <span class="home-notion-action">前往 Notion 查看 ↗</span>
+  </a>
+  {{- else }}
+  <div class="home-notion-card home-notion-card--pending">
+    <div class="home-notion-top">
+      <span class="home-notion-title">{{ .title }}</span>
+      {{- with .tag }}<span class="home-notion-tag">{{ . }}</span>{{ end }}
+    </div>
+    <p class="home-notion-desc">{{ .description }}</p>
+    <span class="home-notion-action home-notion-action--muted">可在 data/notion.yaml 填入公开链接</span>
+  </div>
+  {{- end }}
+  {{- end }}
+</div>
+{{- end -}}

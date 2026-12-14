@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0f172a"/>
+  <g stroke="#334155" stroke-width="1">
+    <line x1="60" y1="260" x2="580" y2="260"/>
+    <line x1="60" y1="60" x2="60" y2="260"/>
+  </g>
+  <path d="M60 245 L150 242 L185 88 L220 240 L315 238 L350 112 L385 239 L485 241 L515 150 L545 244 L580 245" fill="none" stroke="#f87171" stroke-width="3" opacity="0.85"/>
+  <path d="M60 246 L150 245 L185 224 L220 244 L315 244 L350 228 L385 245 L485 245 L515 234 L545 246 L580 246" fill="none" stroke="#34d399" stroke-width="3.2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
+    <text x="185" y="76" fill="#fca5a5" font-size="12">f₁(t)</text>
+    <text x="350" y="100" fill="#fca5a5" font-size="12">f₂(t)</text>
+    <text x="515" y="138" fill="#fca5a5" font-size="12">f₃(t)</text>
+    <text x="320" y="308" fill="#e2e8f0" font-size="14" font-weight="700">Adaptive Output Regulation · Internal Model</text>
+    <text x="320" y="330" fill="#94a3b8" font-size="12">UNKNOWN TIME-VARYING FREQUENCY TRACKING</text>
+  </g>
+</svg>

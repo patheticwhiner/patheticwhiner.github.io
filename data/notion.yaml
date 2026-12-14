@@ -1,0 +1,19 @@
+# Notion 公开空间与同步入口配置
+# 填入你的 Notion 公开分享链接（*.notion.site 或 notion.so）后，首页会自动渲染为可点击卡片。
+# 若某项 url 留空，则会以「待配置链接」状态优雅展示，方便后续逐项开启。
+
+workspace_url: "" # 可选：你的 Notion 主页 / 总览公开链接，供首页 Hero「Notion」快捷按钮使用
+
+spaces:
+  - title: "个人知识库"
+    tag: "Knowledge"
+    description: "嵌入式 Linux、C++、RTOS 与主动噪声控制方向的长期笔记与索引。"
+    url: ""
+  - title: "读书笔记与摘录"
+    tag: "WeRead → Notion"
+    description: "结合 WeRead2Notion 沉淀的技术书籍、论文精读与日常阅读摘录。"
+    url: ""
+  - title: "项目与学习看板"
+    tag: "Roadmap"
+    description: "阶段目标追踪、实验复盘清单与长期技术路线图。"
+    url: ""

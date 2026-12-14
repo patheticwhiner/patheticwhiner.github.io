@@ -1,0 +1,76 @@
+{{- $profile := .Page.Params.profile -}}
+<div class="about-layout not-prose">
+  <aside class="about-sidebar">
+    <div class="about-profile">
+      <img class="about-avatar" src="{{ $profile.avatar }}" alt="{{ $profile.name }}" />
+      <h1 class="about-name">
+        <span>{{ $profile.name }}</span>
+        {{- with $profile.english_name }}
+        <small>{{ . }}</small>
+        {{- end }}
+      </h1>
+      {{- with $profile.tagline }}
+      <p class="about-tagline">{{ . }}</p>
+      {{- end }}
+    </div>
+
+    <section class="about-sidebar-section" aria-labelledby="about-contact-title">
+      <h2 id="about-contact-title">联系信息</h2>
+      <ul class="about-contact-list">
+        {{- with $profile.email }}
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg>
+          <a href="mailto:{{ . }}">{{ . }}</a>
+        </li>
+        {{- end }}
+        {{- with $profile.location }}
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11z" /><circle cx="12" cy="10" r="2" /></svg>
+          <span>{{ . }}</span>
+        </li>
+        {{- end }}
+        {{- with $profile.affiliation }}
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M3 18h18M12 3l9 5H3z" /></svg>
+          <span>{{ . }}</span>
+        </li>
+        {{- end }}
+        {{- with $profile.wechat }}
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 1.9 1.1 3.7 2.8 4.8L4 18l3.2-1.6c.7.2 1.5.3 2.3.3 4.1 0 7.5-2.8 7.5-6.5S13.6 4 9.5 4z" /></svg>
+          <span>公众号：{{ . }}</span>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+
+    {{- with $profile.skills }}
+    <section class="about-sidebar-section" aria-labelledby="about-skills-title">
+      <h2 id="about-skills-title">技能栈</h2>
+      <div class="about-skill-list">
+        {{- range . }}
+        <span>{{ . }}</span>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    {{- if or $profile.github $profile.links }}
+    <section class="about-sidebar-section" aria-labelledby="about-links-title">
+      <h2 id="about-links-title">链接</h2>
+      <div class="about-link-list">
+        {{- with $profile.github }}
+        <a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>
+        {{- end }}
+        {{- range $profile.links }}
+        <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  </aside>
+
+  <div class="about-main">
+    {{ .Inner }}
+  </div>
+</div>

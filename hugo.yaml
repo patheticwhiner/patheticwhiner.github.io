@@ -1,0 +1,85 @@
+# Hugo configuration file
+baseURL: "https://patheticwhiner.github.io/"
+title: "胡子瀚 · Blog"
+defaultContentLanguage: zh-cn
+hasCJKLanguage: true
+enableRobotsTXT: true
+# 首次 git commit 后如需展示文章最后修改时间，可设为 true
+enableGitInfo: false
+
+theme: hextra
+
+markup:
+  # allow raw html
+  goldmark:
+    renderer:
+      unsafe: true
+    extensions:
+      passthrough:
+        delimiters:
+          block: [["\\[", "\\]"], ["$$", "$$"]]
+          inline: [["\\(", "\\)"], ["$", "$"]]
+        enable: true
+
+  # enable hextra syntax highlight
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: 博客
+      pageRef: /blog
+      weight: 1
+    - name: 知识库
+      pageRef: /docs
+      weight: 2
+    - name: 乐与读
+      pageRef: /culture
+      weight: 3
+    - name: 杂集
+      pageRef: /misc
+      weight: 4
+    - name: 关于
+      pageRef: /about
+      weight: 5
+    - name: Search
+      weight: 6
+      params:
+        type: search
+    - name: GitHub
+      weight: 7
+      url: "https://github.com/patheticwhiner"
+      params:
+        icon: github
+
+params:
+  author:
+    name: "胡子瀚"
+    email: "schizoreptile@foxmail.com"
+
+  navbar:
+    displayTitle: true
+    displayLogo: false
+
+  footer:
+    displayCopyright: true
+    displayPoweredBy: true
+
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      js: "lib/flexsearch/flexsearch.bundle.min.js"
+
+  math:
+    engine: katex
+    katex:
+      base: "/katex"
+
+  editURL:
+    enable: true
+    base: "https://github.com/patheticwhiner/patheticwhiner.github.io/edit/main/content"
+
+  rss:
+    sections:
+      - blog

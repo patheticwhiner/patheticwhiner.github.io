@@ -1,0 +1,87 @@
+{{- $notion := hugo.Data.notion -}}
+{{- $wx := hugo.Data.wechat -}}
+<section class="home-section home-connect not-prose">
+  <div class="home-connect-col" id="wechat-hub">
+    <div class="home-section-head">
+      <h2 class="home-section-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 1.9 1.1 3.7 2.8 4.8L4 18l3.2-1.6c.7.2 1.5.3 2.3.3 4.1 0 7.5-2.8 7.5-6.5S13.6 4 9.5 4z" /></svg>
+        <span>公众号与乐读</span>
+      </h2>
+      <a class="home-section-more" href="{{ "culture/" | relURL }}">去乐与读 →</a>
+    </div>
+
+    {{- with $wx }}
+    <div class="wechat-card home-equal-card">
+      <div class="wechat-card-body">
+        <div class="wechat-card-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 1.9 1.1 3.7 2.8 4.8L4 18l3.2-1.6c.7.2 1.5.3 2.3.3 4.1 0 7.5-2.8 7.5-6.5S13.6 4 9.5 4z" /><path d="M16.2 10.5c3.2 0 5.8 2.1 5.8 4.8 0 1.5-.8 2.8-2.2 3.7l.6 2.3-2.5-1.2c-.6.2-1.1.2-1.7.2-2.7 0-5-1.5-5.6-3.6" /></svg>
+          <span>微信公众号</span>
+        </div>
+        <h3 class="wechat-card-name">{{ .name }}</h3>
+        {{- with .tagline }}
+        <p class="wechat-card-tagline">{{ . }}</p>
+        {{- end }}
+        <div class="wechat-card-actions">
+          <button type="button" class="wechat-copy-btn" data-wechat-name="{{ .name }}" onclick="navigator.clipboard && navigator.clipboard.writeText(this.dataset.wechatName).then(() => { const s = this.querySelector('span'); const old = s.textContent; s.textContent = '已复制，去微信搜一搜 ✓'; setTimeout(() => s.textContent = old, 2200); })">
+            <span>复制公众号名</span>
+          </button>
+          <span class="wechat-search-tip">微信搜一搜即可关注</span>
+        </div>
+        <p class="wechat-card-foot">
+          代码实验与随手笔记备份放在 <a href="https://github.com/patheticwhiner" target="_blank" rel="noopener">GitHub</a>，友链与日志见 <a href="{{ "misc/" | relURL }}">杂集</a>。
+        </p>
+      </div>
+      {{- with .qr_image }}
+      <div class="wechat-card-qr">
+        <img src="{{ . }}" alt="微信公众号：{{ $wx.name }}" loading="lazy" />
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+
+  <div class="home-connect-col" id="notion-hub">
+    <div class="home-section-head">
+      <h2 class="home-section-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" /><path d="M8.5 16V8l7 8V8" /></svg>
+        <span>Notion 空间</span>
+      </h2>
+      {{- if and $notion $notion.workspace_url }}
+      <a class="home-section-more" href="{{ $notion.workspace_url }}" target="_blank" rel="noopener">打开主页 ↗</a>
+      {{- else }}
+      <a class="home-section-more" href="{{ "misc/" | relURL }}">查看全部 →</a>
+      {{- end }}
+    </div>
+
+    <div class="home-notion-panel home-equal-card">
+      {{- with $notion.spaces }}
+      <div class="home-notion-rows">
+        {{- range . }}
+        {{- if .url }}
+        <a class="home-notion-row" href="{{ .url }}" target="_blank" rel="noopener">
+          <div class="home-notion-row-main">
+            <span class="home-notion-title">{{ .title }}</span>
+            <span class="home-notion-row-desc">{{ .description }}</span>
+          </div>
+          <span class="home-notion-row-end">
+            {{- with .tag }}<span class="home-notion-tag">{{ . }}</span>{{ end }}
+            <span class="home-notion-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+        {{- else }}
+        <div class="home-notion-row home-notion-row--quiet">
+          <div class="home-notion-row-main">
+            <span class="home-notion-title">{{ .title }}</span>
+            <span class="home-notion-row-desc">{{ .description }}</span>
+          </div>
+          <span class="home-notion-row-end">
+            {{- with .tag }}<span class="home-notion-tag">{{ . }}</span>{{ end }}
+          </span>
+        </div>
+        {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
