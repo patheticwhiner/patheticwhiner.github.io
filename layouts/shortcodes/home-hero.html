@@ -3,7 +3,7 @@
 {{- $notionUrl := cond (and $notion $notion.workspace_url) $notion.workspace_url "#notion-hub" -}}
 {{- $notionExternal := and $notion $notion.workspace_url -}}
 <section class="home-hero not-prose">
-  <img src="{{ .Get "avatar" | default "/images/avatar.svg" }}" alt="{{ .Get "name" | default "胡子瀚" }}" class="home-avatar" />
+  <img src="{{ .Get "avatar" | default "/images/avatar.jpg" }}" alt="{{ .Get "name" | default "胡子瀚" }}" class="home-avatar" />
   <h1 class="home-title">{{ .Get "title" | default "胡子瀚 / Zihan Hu" }}</h1>
   <p class="home-subtitle">{{ .Get "subtitle" }}</p>
   <div class="home-actions">

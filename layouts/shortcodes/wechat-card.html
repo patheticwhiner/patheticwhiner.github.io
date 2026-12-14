@@ -22,7 +22,7 @@
       <ul>
         {{- range . }}
         <li>
-          <time>{{ .date }}</time>
+          {{- with .date }}<time>{{ . }}</time>{{- end }}
           <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }} ↗</a>
         </li>
         {{- end }}

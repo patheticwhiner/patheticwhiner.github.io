@@ -1,10 +1,16 @@
 # 微信公众号配置
 name: "摇滚乐迷不会吉他"
 tagline: "写点摇滚乐、专辑闲聊、书影音与日常随想。"
-# 将公众号二维码图片放到 static/images/wechat-qr.png 后，取消下面注释即可在页面自动展示二维码
-qr_image: ""
-# 可选：手动收录几篇代表性公众号文章链接
-featured_articles: []
-  # - title: "示例文章标题"
-  #   date: "2026-12-01"
-  #   url: "https://mp.weixin.qq.com/s/..."
+# 将公众号二维码图片放到 static/images/wechat-qr.jpg 后即可在页面自动展示二维码
+qr_image: "/images/wechat-qr.jpg"
+# 收录几篇代表性公众号文章链接
+featured_articles:
+  - title: "林忆莲 迴響 巡回演唱会 HK0517 观演记录"
+    date: "2026-05-20"
+    url: "https://mp.weixin.qq.com/s/-j6N-KB1dL_TbbEE0TpmYQ"
+  - title: "“好人”评价及其不能承受之重"
+    date: "2026-03-16"
+    url: "https://mp.weixin.qq.com/s/FSMr0gmsIr9cwyafKKBV_A"
+  - title: "从校园集市火文看网络公共讨论的多重面貌"
+    date: "2025-08-10"
+    url: "https://mp.weixin.qq.com/s/yLhnN5J7-r2tfWaVu3oxuw"
